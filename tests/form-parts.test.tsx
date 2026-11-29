@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { controlClasses, defaultSize, describedBy, FieldMessage } from '../src/components/form-parts'
+import { controlClasses, defaultSize, describedBy, FieldFrame, FieldMessage } from '../src/components/form-parts'
 
 const render = (node: unknown) => String(node)
 
@@ -89,5 +89,55 @@ describe('controlClasses', () => {
     expect(classes).toContain('text-2xl')
     expect(classes).not.toContain('font-sans')
     expect(classes).not.toContain('py-3')
+  })
+})
+
+describe('FieldFrame', () => {
+  const frame = (props: { layout?: 'stacked' | 'row'; hint?: string; error?: string; class?: string }) =>
+    render(
+      <FieldFrame id="x" heading={<label for="x">Name</label>} {...props}>
+        <input id="x" />
+      </FieldFrame>,
+    )
+
+  it('stacks the label, the control and the hint by default', () => {
+    const html = frame({ hint: 'A hint.' })
+
+    expect(html).not.toContain('sm:flex-row')
+    expect(html.indexOf('<label')).toBeLessThan(html.indexOf('<input'))
+    expect(html.indexOf('<input')).toBeLessThan(html.indexOf('A hint.'))
+  })
+
+  it('shows the error instead of the hint when stacked', () => {
+    const html = frame({ hint: 'A hint.', error: 'Wrong.' })
+
+    expect(html).toContain('Wrong.')
+    expect(html).not.toContain('A hint.')
+  })
+
+  it('puts the label on the left and the control on the right in a row', () => {
+    const html = frame({ layout: 'row' })
+
+    expect(html).toContain('sm:flex-row')
+    expect(html.indexOf('<label')).toBeLessThan(html.indexOf('<input'))
+  })
+
+  it('keeps the hint with the label and the error with the control in a row', () => {
+    const html = frame({ layout: 'row', hint: 'A hint.', error: 'Wrong.' })
+
+    expect(html.indexOf('A hint.')).toBeLessThan(html.indexOf('<input'))
+    expect(html.indexOf('<input')).toBeLessThan(html.indexOf('Wrong.'))
+  })
+
+  it('gives the hint and the error the ids the control points at', () => {
+    const html = frame({ layout: 'row', hint: 'A hint.', error: 'Wrong.' })
+
+    expect(html).toContain('id="x-hint"')
+    expect(html).toContain('id="x-error"')
+  })
+
+  it('passes a class to the outer element in both layouts', () => {
+    expect(frame({ class: 'mt-4' })).toContain('mt-4')
+    expect(frame({ layout: 'row', class: 'mt-4' })).toContain('mt-4')
   })
 })

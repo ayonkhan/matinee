@@ -138,4 +138,32 @@ describe('Field', () => {
     )
     expect(render(<Field id="a" label="A" />)).not.toContain('data-error')
   })
+
+  it('is stacked by default and can be a row', () => {
+    expect(render(<Field id="a" label="A" />)).not.toContain('sm:flex-row')
+    expect(render(<Field id="a" label="A" layout="row" />)).toContain('sm:flex-row')
+  })
+
+  it('keeps the label connected to the input in a row', () => {
+    const html = render(<Field id="email" label="Email address" layout="row" hint="Only you can see it." />)
+
+    expect(html).toContain('for="email"')
+    expect(html).toContain('id="email"')
+    expect(html).toContain('aria-describedby="email-hint"')
+    expect(html.indexOf('Only you can see it.')).toBeLessThan(html.indexOf('<input'))
+  })
+
+  it('puts the error under the input in a row', () => {
+    const html = render(<Field id="a" label="A" layout="row" error="Enter a value." />)
+
+    expect(html.indexOf('<input')).toBeLessThan(html.indexOf('Enter a value.'))
+    expect(html).toContain('aria-describedby="a-error"')
+  })
+
+  it('works for a textarea in a row', () => {
+    const html = render(<Field id="bio" label="Bio" layout="row" multiline />)
+
+    expect(html).toContain('<textarea')
+    expect(html).toContain('sm:flex-row')
+  })
 })

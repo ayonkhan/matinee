@@ -1,4 +1,4 @@
-import { controlClasses, describedBy, FieldMessage } from './form-parts'
+import { controlClasses, describedBy, FieldFrame, type FieldLayout } from './form-parts'
 
 export type FieldProps = {
   id: string
@@ -6,6 +6,8 @@ export type FieldProps = {
   name?: string
   hint?: string
   error?: string
+  // stacked is the default. row puts the label on the left and the field on the right from wider screens up.
+  layout?: FieldLayout
   type?:
     | 'text'
     | 'email'
@@ -53,18 +55,20 @@ export function Field(props: FieldProps) {
   const aria = describedBy(id, hint, error)
   const classes = controlClasses({ error: Boolean(error), readonly: props.readonly, disabled: props.disabled })
 
-  return (
-    <div class={['flex flex-col gap-2', props.class ?? ''].filter(Boolean).join(' ')}>
-      <label for={id} class="type-label">
-        {label}
-        {props.required ? (
-          <span class="text-danger-text" aria-hidden="true">
-            {' '}
-            *
-          </span>
-        ) : null}
-      </label>
+  const heading = (
+    <label for={id} class="type-label">
+      {label}
+      {props.required ? (
+        <span class="text-danger-text" aria-hidden="true">
+          {' '}
+          *
+        </span>
+      ) : null}
+    </label>
+  )
 
+  return (
+    <FieldFrame layout={props.layout} id={id} heading={heading} hint={hint} error={error} class={props.class}>
       {multiline ? (
         <textarea
           id={id}
@@ -114,8 +118,6 @@ export function Field(props: FieldProps) {
           class={classes}
         />
       )}
-
-      <FieldMessage id={id} hint={hint} error={error} />
-    </div>
+    </FieldFrame>
   )
 }

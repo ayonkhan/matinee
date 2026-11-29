@@ -1,4 +1,4 @@
-import { Field } from '../../src'
+import { Field, List } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function FieldSection() {
@@ -36,6 +36,36 @@ export function FieldSection() {
         value="Night owl. I collect far too many things."
         hint="Shown on your profile. Up to 200 characters."
       />
+      <List label="Profile">
+        <li class="px-4 py-3">
+          <Field
+            id="row-username"
+            label="Username"
+            layout="row"
+            readonly
+            value="swift-raven-5065"
+            hint="Your public name."
+          />
+        </li>
+        <li class="px-4 py-3">
+          <Field id="row-email" label="Email address" type="email" layout="row" value="name@example.com" />
+        </li>
+        <li class="px-4 py-3">
+          <Field
+            id="row-bio"
+            label="Bio"
+            layout="row"
+            multiline
+            hint="Up to 200 characters."
+            value="Night owl. I collect far too many things."
+          />
+        </li>
+      </List>
+      <p class="type-hint">
+        With layout="row" the label and its hint sit on the left and the field on the right, from wider screens up. On
+        a phone it stacks as usual. An error shows under the field. A List with one li per row gives the lines between
+        them.
+      </p>
       <CodeBlock
         title="Basic use"
         code={'<Field id="email" label="Email address" type="email" required hint="Used to sign in." />'}
@@ -83,6 +113,17 @@ import { inlineErrorsScript } from '@ayonkhan/matinee'
       <CodeBlock
         title="With an error"
         code={'<Field id="site" label="Website" type="url" error="Enter a full address, starting with https://" />'}
+      />
+      <CodeBlock
+        title="Label on the left, field on the right"
+        code={`<List label="Profile">
+  <li class="px-4 py-3">
+    <Field id="username" label="Username" layout="row" readonly value="swift-raven-5065" hint="Your public name." />
+  </li>
+  <li class="px-4 py-3">
+    <Field id="email" label="Email address" type="email" layout="row" />
+  </li>
+</List>`}
       />
     </>
   )
