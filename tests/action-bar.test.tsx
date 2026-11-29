@@ -28,6 +28,27 @@ describe('ActionBar', () => {
     expect(html).toContain('Cancel')
   })
 
+  it('uses a Button for Save, so it is the same size as every other button', () => {
+    const html = render(<ActionBar />)
+
+    expect(html).toContain('rounded-full')
+    expect(html).toContain('bg-accent')
+    expect(html).toContain('min-h-11')
+    expect(html).toContain('pointer-fine:min-h-10')
+  })
+
+  it('shows Cancel as a small link-style button', () => {
+    const html = render(<ActionBar cancelHref="/items" />)
+
+    expect(html).toContain('text-sm')
+    expect(html).toContain('text-accent-text')
+  })
+
+  it('keeps the bar close to the height of the bottom navigation', () => {
+    expect(render(<ActionBar />)).toContain('p-1.5')
+    expect(render(<ActionBar message="Unsaved changes" />)).toContain('py-1.5')
+  })
+
   it('dims the button when disabled', () => {
     const html = render(<ActionBar disabled />)
 

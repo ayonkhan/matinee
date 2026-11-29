@@ -1,4 +1,5 @@
-import { dock, floatingBar, focusRing, type Placement } from './dock'
+import { Button } from './button'
+import { dock, floatingBar, type Placement } from './dock'
 
 export type ActionBarProps = {
   label?: string
@@ -67,28 +68,18 @@ export function ActionBar(props: ActionBarProps) {
 
   return (
     <div class={dock(placement, extra, desktop)} data-reveal-form={revealFor}>
-      <div class={`${floatingBar} ${message ? 'w-full max-w-xl justify-between gap-4 py-2 pl-6 pr-2' : 'gap-2 p-2'}`}>
+      <div class={`${floatingBar} ${message ? 'w-full max-w-xl justify-between gap-4 py-1.5 pl-6 pr-1.5' : 'gap-2 p-1.5'}`}>
         {message ? <span class="type-label text-ink">{message}</span> : null}
 
         <div class="flex items-center gap-2">
           {cancelHref ? (
-            <a
-              href={cancelHref}
-              class={`flex min-h-11 items-center rounded-full px-5 font-sans text-base font-medium text-ink no-underline hover:bg-raised ${focusRing}`}
-            >
+            <Button variant="link" href={cancelHref} class="px-3">
               {cancelLabel}
-            </a>
+            </Button>
           ) : null}
-          <button
-            type="submit"
-            form={formId}
-            disabled={disabled}
-            class={`min-h-11 rounded-full bg-accent px-8 font-sans text-base font-semibold text-accent-ink ${focusRing} ${
-              disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:brightness-110'
-            }`}
-          >
+          <Button type="submit" form={formId} disabled={disabled} pill>
             {label}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

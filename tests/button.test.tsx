@@ -91,6 +91,23 @@ describe('Button', () => {
     }
   })
 
+  it('has softly rounded corners, or fully rounded ones as a pill', () => {
+    expect(render(<Button>Save</Button>)).toContain('rounded-control')
+    expect(render(<Button>Save</Button>)).not.toContain('rounded-full')
+
+    const html = render(<Button pill>Save</Button>)
+
+    expect(html).toContain('rounded-full')
+    expect(html).not.toContain('rounded-control')
+  })
+
+  it('can submit a form elsewhere on the page', () => {
+    const html = render(<Button type="submit" form="settings">Save</Button>)
+
+    expect(html).toContain('form="settings"')
+    expect(render(<Button type="submit">Save</Button>)).not.toContain('form=')
+  })
+
   it('keeps a link-style button at least 44px tall on a phone, so it is easy to tap', () => {
     const html = render(<Button variant="link">Send a new code</Button>)
 

@@ -8,11 +8,15 @@ export type ButtonProps = PropsWithChildren<{
   type?: 'button' | 'submit'
   disabled?: boolean
   fullWidth?: boolean
+  // Fully rounded ends, to sit inside a rounded bar.
+  pill?: boolean
+  // The id of a form elsewhere on the page that this button submits.
+  form?: string
   class?: string
 }>
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-control font-sans no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text'
+  'inline-flex items-center justify-center gap-2 font-sans no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text'
 
 // The solid and outlined buttons share a roomy box. With a mouse or trackpad it is tighter, because a
 // pointer does not need a finger-sized target.
@@ -38,10 +42,11 @@ const hovers: Record<ButtonVariant, string> = {
 }
 
 export function Button(props: ButtonProps) {
-  const { variant = 'primary', href, type = 'button', disabled, fullWidth, children } = props
+  const { variant = 'primary', href, type = 'button', disabled, fullWidth, pill, form, children } = props
 
   const classes = [
     base,
+    pill ? 'rounded-full' : 'rounded-control',
     variants[variant],
     disabled ? 'cursor-not-allowed opacity-60' : `cursor-pointer ${hovers[variant]}`,
     fullWidth ? 'w-full' : '',
@@ -60,7 +65,7 @@ export function Button(props: ButtonProps) {
   }
 
   return (
-    <button type={type} disabled={disabled} class={classes}>
+    <button type={type} form={form} disabled={disabled} class={classes}>
       {children}
     </button>
   )

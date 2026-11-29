@@ -22,6 +22,14 @@ export function ButtonSection() {
       </p>
       <CodeBlock title="Basic use" code={'<Button type="submit">Save</Button>'} />
       <p class="type-hint">
+        A button can submit a form somewhere else on the page with form, and pill gives it fully rounded ends for use
+        inside a rounded bar.
+      </p>
+      <CodeBlock
+        title="Submit a form elsewhere, as a pill"
+        code={'<Button type="submit" form="settings" pill>\n  Save\n</Button>'}
+      />
+      <p class="type-hint">
         The link style is for a small action inside a form, such as sending a new code. It is still a button, so it can
         submit a form. To go to another page, use a Link instead.
       </p>

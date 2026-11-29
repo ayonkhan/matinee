@@ -7,7 +7,10 @@ export function ActionBarSection() {
       <div class="max-w-sm rounded-card border border-line bg-page py-6">
         <ActionBar placement="inline" cancelHref="#" />
       </div>
-      <p class="type-hint">It takes the place of the bottom navigation on pages with a form.</p>
+      <p class="type-hint">
+        It takes the place of the bottom navigation on pages with a form. Save is a Button and Cancel is the link style
+        of a Button, so they follow the same sizes as the rest of the kit.
+      </p>
       <CodeBlock
         title="Basic use"
         code={`<ActionBar formId="settings" cancelHref="/settings" />`}
