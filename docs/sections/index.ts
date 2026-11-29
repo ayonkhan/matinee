@@ -20,6 +20,7 @@ import { FileInputSection } from './file-input'
 import { FooterSection } from './footer'
 import { GettingStartedSection } from './getting-started'
 import { HeroSection } from './hero'
+import { LinkSection } from './link'
 import { ListSection } from './list'
 import { NoticeSection } from './notice'
 import { PageHeaderSection } from './page-header'
@@ -99,6 +100,7 @@ export const groups: SectionGroup[] = [
       { id: 'toggle', title: 'Toggle', Component: ToggleSection, category: 'Forms' },
       { id: 'bottom-nav', title: 'BottomNav', Component: BottomNavSection, category: 'Navigation' },
       { id: 'footer', title: 'Footer', Component: FooterSection, category: 'Navigation' },
+      { id: 'link', title: 'Link', Component: LinkSection, category: 'Navigation' },
       { id: 'pagination', title: 'Pagination', Component: PaginationSection, category: 'Navigation' },
       { id: 'section-nav', title: 'SectionNav', Component: SectionNavSection, category: 'Navigation' },
       { id: 'segmented-control', title: 'SegmentedControl', Component: SegmentedControlSection, category: 'Navigation' },

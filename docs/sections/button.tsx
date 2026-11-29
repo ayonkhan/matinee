@@ -23,7 +23,7 @@ export function ButtonSection() {
       <CodeBlock title="Basic use" code={'<Button type="submit">Save</Button>'} />
       <p class="type-hint">
         The link style is for a small action inside a form, such as sending a new code. It is still a button, so it can
-        submit a form.
+        submit a form. To go to another page, use a Link instead.
       </p>
       <CodeBlock
         title="Link style"

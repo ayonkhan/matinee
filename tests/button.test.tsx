@@ -91,8 +91,24 @@ describe('Button', () => {
     }
   })
 
-  it('keeps a link-style button at least 44px tall, so it is easy to tap', () => {
-    expect(render(<Button variant="link">Send a new code</Button>)).toContain('min-h-11')
+  it('keeps a link-style button at least 44px tall on a phone, so it is easy to tap', () => {
+    const html = render(<Button variant="link">Send a new code</Button>)
+
+    expect(html).toContain('min-h-11')
+    expect(html).toContain('pointer-fine:min-h-9')
+  })
+
+  it('gives a link-style button the small text of a standalone link', () => {
+    const html = render(<Button variant="link">Send a new code</Button>)
+
+    expect(html).toContain('text-sm')
+    expect(html).not.toContain('text-base')
+    expect(html).not.toContain('px-1')
+  })
+
+  it('keeps normal text size on the solid and outlined buttons', () => {
+    expect(render(<Button>Save</Button>)).toContain('text-base')
+    expect(render(<Button variant="secondary">Save</Button>)).toContain('text-base')
   })
 
   it('shows no hover feedback on a disabled link-style button', () => {
