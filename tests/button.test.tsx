@@ -79,6 +79,18 @@ describe('Button', () => {
     expect(html).not.toContain('px-5')
   })
 
+  it('is tighter with a mouse or trackpad, and keeps its full size for a finger', () => {
+    for (const variant of ['primary', 'secondary', 'danger'] as const) {
+      const html = render(<Button variant={variant}>Go</Button>)
+
+      expect(html).toContain('min-h-11')
+      expect(html).toContain('py-3')
+      expect(html).toContain('pointer-fine:min-h-10')
+      expect(html).toContain('pointer-fine:py-2')
+      expect(html).toContain('pointer-fine:px-4')
+    }
+  })
+
   it('keeps a link-style button at least 44px tall, so it is easy to tap', () => {
     expect(render(<Button variant="link">Send a new code</Button>)).toContain('min-h-11')
   })

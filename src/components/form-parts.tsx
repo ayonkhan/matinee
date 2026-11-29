@@ -6,7 +6,8 @@ const control =
   'block w-full rounded-control border bg-raised text-ink placeholder:text-muted focus:border-accent-text focus:outline-none focus:ring-2 focus:ring-accent-text/30'
 
 // Padding, font and text size. A control can swap these, for example a bigger code input.
-export const defaultSize = 'px-4 py-3 font-sans text-base'
+// With a mouse or trackpad the box is a little shorter than it is for a finger.
+export const defaultSize = 'px-4 py-3 pointer-fine:py-2 font-sans text-base'
 
 // Classes for the box of a text-like control.
 export function controlClasses(

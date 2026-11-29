@@ -77,7 +77,7 @@ export function Banner(props: BannerProps) {
         <button
           type="button"
           data-banner-close
-          class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-accent px-5 py-3 font-sans text-base font-semibold text-accent-ink hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+          class="inline-flex min-h-11 pointer-fine:min-h-10 cursor-pointer items-center justify-center rounded-control bg-accent px-5 py-3 pointer-fine:px-4 pointer-fine:py-2 font-sans text-base font-semibold text-accent-ink hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           {action}
         </button>

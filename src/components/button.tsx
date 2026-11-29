@@ -12,10 +12,11 @@ export type ButtonProps = PropsWithChildren<{
 }>
 
 const base =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-control font-sans text-base no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text'
+  'inline-flex min-h-11 pointer-fine:min-h-10 items-center justify-center gap-2 rounded-control font-sans text-base no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text'
 
 // The solid and outlined buttons share a roomy box. A link-style button is just text, so it has none.
-const box = 'px-5 py-3 font-semibold'
+// With a mouse or trackpad the box is tighter, because a pointer does not need a finger-sized target.
+const box = 'px-5 py-3 font-semibold pointer-fine:px-4 pointer-fine:py-2'
 
 const variants: Record<ButtonVariant, string> = {
   primary: `${box} bg-accent text-accent-ink`,

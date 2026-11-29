@@ -82,6 +82,11 @@ describe('controlClasses', () => {
     expect(controlClasses({})).toContain(defaultSize)
   })
 
+  it('is shorter with a mouse or trackpad', () => {
+    expect(defaultSize).toContain('py-3')
+    expect(defaultSize).toContain('pointer-fine:py-2')
+  })
+
   it('can swap the size', () => {
     const classes = controlClasses({}, 'p-2 font-mono text-2xl')
 
