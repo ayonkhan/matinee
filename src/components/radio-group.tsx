@@ -1,4 +1,5 @@
 import { Fieldset } from './fieldset'
+import type { FieldLayout } from './form-parts'
 
 export type RadioOption = {
   value: string
@@ -15,6 +16,8 @@ export type RadioGroupProps = {
   value?: string
   hint?: string
   error?: string
+  // stacked is the default. row puts the legend on the left and the options on the right from wider screens up.
+  layout?: FieldLayout
   required?: boolean
   class?: string
 }
@@ -27,7 +30,7 @@ export function RadioGroup(props: RadioGroupProps) {
   const { id, legend, name, options, value, hint, error, required } = props
 
   return (
-    <Fieldset id={id} legend={legend} hint={hint} error={error} required={required} class={props.class}>
+    <Fieldset id={id} legend={legend} hint={hint} error={error} required={required} layout={props.layout} class={props.class}>
       {options.map((option, index) => {
         const optionId = `${id}-${index}`
 

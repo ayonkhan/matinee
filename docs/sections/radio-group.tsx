@@ -1,4 +1,4 @@
-import { RadioGroup } from '../../src'
+import { List, RadioGroup } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function RadioGroupSection() {
@@ -30,6 +30,26 @@ export function RadioGroupSection() {
           ]}
         />
       </div>
+      <List label="Privacy">
+        <li class="px-4 py-3">
+          <RadioGroup
+            id="row-visibility"
+            legend="Who can see your list"
+            name="row-visibility"
+            layout="row"
+            value="everyone"
+            hint="Private means only approved members."
+            options={[
+              { value: 'everyone', label: 'Public' },
+              { value: 'members', label: 'Private' },
+            ]}
+          />
+        </li>
+      </List>
+      <p class="type-hint">
+        With layout="row" the legend and its hint sit on the left and the options on the right, from wider screens up.
+        On a phone it stacks as usual.
+      </p>
       <CodeBlock
         title="Basic use"
         code={`<RadioGroup
@@ -42,6 +62,10 @@ export function RadioGroupSection() {
     { value: 'compact', label: 'Compact', hint: 'Fits more on screen.' },
   ]}
 />`}
+      />
+      <CodeBlock
+        title="Legend on the left"
+        code={`<RadioGroup id="visibility" legend="Who can see your list" name="visibility" layout="row" options={options} />`}
       />
     </>
   )

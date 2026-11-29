@@ -99,6 +99,30 @@ describe('Select', () => {
     expect(html).not.toContain('cursor-pointer')
   })
 
+  it('stacks the label above the select by default', () => {
+    const html = render(<Select id="z" label="Z" options={options} hint="A hint." />)
+
+    expect(html).not.toContain('sm:flex-row')
+  })
+
+  it('can put the label on the left and the select on the right', () => {
+    const html = render(<Select id="z" label="Zone" layout="row" options={options} hint="A hint." />)
+
+    expect(html).toContain('sm:flex-row')
+    expect(html).toContain('sm:w-72')
+    expect(html).toContain('for="z"')
+    expect(html).toContain('<select')
+    expect(html).toContain('A hint.')
+  })
+
+  it('shows the error under the select in a row', () => {
+    const html = render(<Select id="z" label="Z" layout="row" options={options} error="Pick one." />)
+
+    expect(html).toContain('Pick one.')
+    expect(html).toContain('id="z-error"')
+    expect(html).toContain('aria-describedby="z-error"')
+  })
+
   it('has a chevron hidden from screen readers', () => {
     const html = render(<Select id="z" label="Z" options={options} />)
 

@@ -1,4 +1,4 @@
-import { controlClasses, describedBy, FieldMessage } from './form-parts'
+import { controlClasses, describedBy, FieldFrame, type FieldLayout } from './form-parts'
 
 export type SelectOption = {
   value: string
@@ -20,6 +20,8 @@ export type SelectProps = {
   placeholder?: string
   hint?: string
   error?: string
+  // stacked is the default. row puts the label on the left and the select on the right from wider screens up.
+  layout?: FieldLayout
   required?: boolean
   disabled?: boolean
   class?: string
@@ -47,18 +49,20 @@ export function Select(props: SelectProps) {
     .filter(Boolean)
     .join(' ')
 
-  return (
-    <div class={['flex flex-col gap-2', props.class ?? ''].filter(Boolean).join(' ')}>
-      <label for={id} class="type-label">
-        {label}
-        {props.required ? (
-          <span class="text-danger-text" aria-hidden="true">
-            {' '}
-            *
-          </span>
-        ) : null}
-      </label>
+  const heading = (
+    <label for={id} class="type-label">
+      {label}
+      {props.required ? (
+        <span class="text-danger-text" aria-hidden="true">
+          {' '}
+          *
+        </span>
+      ) : null}
+    </label>
+  )
 
+  return (
+    <FieldFrame layout={props.layout} id={id} heading={heading} hint={hint} error={error} class={props.class}>
       <div class="relative">
         <select
           id={id}
@@ -101,8 +105,6 @@ export function Select(props: SelectProps) {
           <path d="M6 9l6 6 6-6" />
         </svg>
       </div>
-
-      <FieldMessage id={id} hint={hint} error={error} />
-    </div>
+    </FieldFrame>
   )
 }

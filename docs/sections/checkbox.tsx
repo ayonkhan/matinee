@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup } from '../../src'
+import { Checkbox, CheckboxGroup, List } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function CheckboxSection() {
@@ -42,6 +42,25 @@ export function CheckboxSection() {
   }
 />`}
       />
+      <List label="Topics">
+        <li class="px-4 py-3">
+          <CheckboxGroup
+            id="row-topics"
+            legend="Favourite topics"
+            name="row-topic"
+            layout="row"
+            hint="Pick any you like."
+            options={[
+              { value: 'design', label: 'Design', checked: true },
+              { value: 'travel', label: 'Travel' },
+            ]}
+          />
+        </li>
+      </List>
+      <p class="type-hint">
+        A group takes layout="row" too. The legend and its hint sit on the left and the options on the right, from
+        wider screens up.
+      </p>
       <CodeBlock
         title="A group"
         code={`<CheckboxGroup

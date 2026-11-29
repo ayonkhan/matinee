@@ -70,6 +70,14 @@ describe('RadioGroup', () => {
     expect(html).toContain('id="l-error"')
   })
 
+  it('can put the legend on the left and the options on the right', () => {
+    const html = render(<RadioGroup id="l" legend="Layout" name="l" options={options} layout="row" />)
+
+    expect(html).toContain('sm:flex-row')
+    expect(html).toContain('role="group"')
+    expect(count(html, /type="radio"/g)).toBe(3)
+  })
+
   it('escapes option labels', () => {
     const html = render(
       <RadioGroup id="l" legend="L" name="l" options={[{ value: 'x', label: '<script>alert(1)</script>' }]} />,

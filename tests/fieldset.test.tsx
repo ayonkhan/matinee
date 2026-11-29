@@ -45,6 +45,54 @@ describe('Fieldset', () => {
     expect(render(<Fieldset id="a" legend="A" />)).not.toContain('*')
   })
 
+  it('can put the legend on the left and the controls on the right', () => {
+    const html = render(
+      <Fieldset id="prefs" legend="Preferences" layout="row" hint="Pick any.">
+        <p>Inside</p>
+      </Fieldset>,
+    )
+
+    expect(html).toContain('sm:flex-row')
+    expect(html).toContain('Preferences')
+    expect(html).toContain('<p>Inside</p>')
+    expect(html).toContain('Pick any.')
+  })
+
+  it('is a labelled group, not a fieldset, in a row', () => {
+    const html = render(<Fieldset id="prefs" legend="Preferences" layout="row" />)
+
+    expect(html).toContain('role="group"')
+    expect(html).toContain('aria-labelledby="prefs-legend"')
+    expect(html).toContain('id="prefs-legend"')
+    expect(html).not.toContain('<fieldset')
+    expect(html).not.toContain('<legend')
+  })
+
+  it('points a row at its hint, or at its error when there is one', () => {
+    expect(render(<Fieldset id="p" legend="P" layout="row" hint="Pick any." />)).toContain('aria-describedby="p-hint"')
+
+    const html = render(<Fieldset id="p" legend="P" layout="row" hint="Pick any." error="Pick one." />)
+
+    expect(html).toContain('aria-describedby="p-error"')
+    expect(html).toContain('id="p-error"')
+    expect(html).toContain('Pick one.')
+  })
+
+  it('keeps the hint on the left of a row even when there is an error', () => {
+    const html = render(<Fieldset id="p" legend="P" layout="row" hint="Pick any." error="Pick one." />)
+
+    expect(html).toContain('Pick any.')
+  })
+
+  it('marks a required group in a row', () => {
+    expect(render(<Fieldset id="a" legend="A" layout="row" required />)).toContain('*')
+  })
+
+  it('stays a fieldset with a legend unless it is a row', () => {
+    expect(render(<Fieldset id="a" legend="A" />)).toContain('<fieldset')
+    expect(render(<Fieldset id="a" legend="A" layout="stacked" />)).toContain('<legend')
+  })
+
   it('adds extra classes', () => {
     expect(render(<Fieldset id="a" legend="A" class="mt-4" />)).toContain('mt-4')
   })

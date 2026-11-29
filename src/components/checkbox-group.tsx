@@ -1,5 +1,6 @@
 import { Checkbox } from './checkbox'
 import { Fieldset } from './fieldset'
+import type { FieldLayout } from './form-parts'
 
 export type CheckboxGroupOption = {
   value: string
@@ -16,6 +17,8 @@ export type CheckboxGroupProps = {
   options: CheckboxGroupOption[]
   hint?: string
   error?: string
+  // stacked is the default. row puts the legend on the left and the options on the right from wider screens up.
+  layout?: FieldLayout
   class?: string
 }
 
@@ -24,7 +27,7 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   const { id, legend, name, options, hint, error } = props
 
   return (
-    <Fieldset id={id} legend={legend} hint={hint} error={error} class={props.class}>
+    <Fieldset id={id} legend={legend} hint={hint} error={error} layout={props.layout} class={props.class}>
       {options.map((option, index) => (
         <Checkbox
           id={`${id}-${index}`}

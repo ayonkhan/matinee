@@ -1,4 +1,4 @@
-import { Select } from '../../src'
+import { List, Select } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function SelectSection() {
@@ -51,6 +51,25 @@ export function SelectSection() {
         />
         <Select id="plan" label="Plan" disabled value="free" options={[{ value: 'free', label: 'Free' }]} />
       </div>
+      <List label="Preferences">
+        <li class="px-4 py-3">
+          <Select
+            id="row-zone"
+            label="Time zone"
+            layout="row"
+            value="america/regina"
+            hint="Used for dates and times."
+            options={[
+              { value: 'america/regina', label: 'Regina' },
+              { value: 'america/toronto', label: 'Toronto' },
+            ]}
+          />
+        </li>
+      </List>
+      <p class="type-hint">
+        With layout="row" the label and its hint sit on the left and the select on the right, from wider screens up.
+        On a phone it stacks as usual.
+      </p>
       <CodeBlock
         title="Basic use"
         code={`<Select
@@ -63,6 +82,10 @@ export function SelectSection() {
     { value: 'america/toronto', label: 'Toronto' },
   ]}
 />`}
+      />
+      <CodeBlock
+        title="Label on the left"
+        code={`<Select id="zone" label="Time zone" layout="row" options={zones} />`}
       />
       <CodeBlock
         title="With a placeholder"

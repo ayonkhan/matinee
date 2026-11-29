@@ -45,6 +45,14 @@ describe('CheckboxGroup', () => {
     expect(html).toContain('id="g-error"')
   })
 
+  it('can put the legend on the left and the options on the right', () => {
+    const html = render(<CheckboxGroup id="g" legend="Topics" name="topic" options={options} layout="row" />)
+
+    expect(html).toContain('sm:flex-row')
+    expect(html).toContain('role="group"')
+    expect(html).toContain('Topics')
+  })
+
   it('escapes option labels', () => {
     const html = render(
       <CheckboxGroup id="g" legend="G" name="g" options={[{ value: 'x', label: '<script>alert(1)</script>' }]} />,
