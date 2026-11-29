@@ -31,6 +31,10 @@ export function RatingInputSection() {
         title="Basic use"
         code={`<RatingInput id="rating" legend="Your rating" name="rating" value={4} />`}
       />
+      <p class="type-hint">
+        Each star is up to 44px wide and shrinks when there is not enough room, so ten stars still fit on a phone.
+        For ten or more, a Select is easier to use on a small screen.
+      </p>
       <CodeBlock
         title="Out of ten"
         code={`<RatingInput id="score" legend="Score" name="score" max={10} />`}

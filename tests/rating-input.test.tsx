@@ -66,7 +66,23 @@ describe('RatingInput', () => {
   })
 
   it('makes every star easy to tap', () => {
-    expect(render(<RatingInput id="r" legend="R" name="rating" />)).toContain('size-11')
+    const html = render(<RatingInput id="r" legend="R" name="rating" />)
+
+    expect(html).toContain('h-11')
+    expect(html).toContain('max-w-11')
+  })
+
+  it('lets the stars shrink so a long row fits a narrow screen', () => {
+    const html = render(<RatingInput id="r" legend="R" name="rating" max={10} />)
+
+    expect(html).toContain('flex-1')
+    expect(html).toContain('min-w-0')
+    expect(html).toContain('w-full')
+  })
+
+  it('stops the row growing past full-size stars', () => {
+    expect(render(<RatingInput id="r" legend="R" name="rating" />)).toContain('max-width: 13.75rem')
+    expect(render(<RatingInput id="r" legend="R" name="rating" max={10} />)).toContain('max-width: 27.5rem')
   })
 
   it('can be required, with the star next to the legend', () => {
