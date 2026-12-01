@@ -22,6 +22,7 @@ import { GettingStartedSection } from './getting-started'
 import { HeroSection } from './hero'
 import { LinkSection } from './link'
 import { ListSection } from './list'
+import { ModalSection } from './modal'
 import { NoticeSection } from './notice'
 import { PageHeaderSection } from './page-header'
 import { PaginationSection } from './pagination'
@@ -83,6 +84,7 @@ export const groups: SectionGroup[] = [
       { id: 'error-page', title: 'ErrorPage', Component: ErrorPageSection, category: 'Display' },
       { id: 'hero', title: 'Hero', Component: HeroSection, category: 'Display' },
       { id: 'list', title: 'List', Component: ListSection, category: 'Display' },
+      { id: 'modal', title: 'Modal', Component: ModalSection, category: 'Display' },
       { id: 'notice', title: 'Notice', Component: NoticeSection, category: 'Display' },
       { id: 'page-header', title: 'PageHeader', Component: PageHeaderSection, category: 'Display' },
       { id: 'prose', title: 'Prose', Component: ProseSection, category: 'Display' },
