@@ -65,6 +65,14 @@ describe('Modal', () => {
     expect(html).toContain('p-6')
   })
 
+  it('can take the focus itself, so the first link or button does not start out selected', () => {
+    expect(render(<Modal id="m" title="T">x</Modal>)).toMatch(/<dialog[^>]*tabindex="-1"/)
+  })
+
+  it('shows no outline on the box, because it is not a control', () => {
+    expect(render(<Modal id="m" title="T">x</Modal>)).toContain('outline-none')
+  })
+
   it('centres itself and dims the page behind it', () => {
     const html = render(<Modal id="m" title="T">x</Modal>)
 
@@ -93,6 +101,11 @@ describe('modalScript', () => {
   it('opens each dialog with the browser\'s own modal, so the keyboard is trapped and the page behind is inert', () => {
     expect(modalScript).toContain('dialog[data-modal]')
     expect(modalScript).toContain('dialog.showModal()')
+  })
+
+  it('puts the focus on the box when it opens', () => {
+    expect(modalScript).toContain('dialog.showModal();')
+    expect(modalScript).toContain('dialog.focus();')
   })
 
   it('opens a modal that was left open on the page, and one a button asks for', () => {

@@ -18,7 +18,7 @@ export type ModalProps = PropsWithChildren<{
 }>
 
 // Turns each modal into a true modal and wires up what opens and closes it. A true modal traps the keyboard inside
-// the box, makes the page behind it inert, and puts the box above everything else. Pages that open one at load, or
+// the box, makes the page behind it inert, and puts the box above everything else. The focus starts on the box. Pages that open one at load, or
 // have a button with data-modal-open="the id", need this on the page once, in a script tag, however many modals there are.
 // Without it, a modal that was left open stays visible as a plain box, and the close button stays out of sight so it is
 // never a dead button.
@@ -36,6 +36,9 @@ document.querySelectorAll('dialog[data-modal]').forEach(function (dialog) {
     shown = true;
     dialog.removeAttribute('open');
     dialog.showModal();
+    // The box itself gets the focus, and not its first link or button. A screen reader reads the title, and Tab
+    // moves on to the first control.
+    dialog.focus();
     document.documentElement.style.overflow = 'hidden';
   }
 
@@ -92,7 +95,7 @@ export function Modal(props: ModalProps) {
 
   const classes = [
     'fixed inset-0 z-50 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto',
-    'rounded-card border border-line bg-card p-0 font-sans text-ink shadow-float backdrop:bg-black/60',
+    'rounded-card border border-line bg-card p-0 font-sans text-ink shadow-float outline-none backdrop:bg-black/60',
     props.class ?? '',
   ]
     .filter(Boolean)
@@ -101,7 +104,15 @@ export function Modal(props: ModalProps) {
   const titleId = `${id}-title`
 
   return (
-    <dialog id={id} data-modal data-dismissible={dismissible ? 'true' : 'false'} open={open} aria-labelledby={titleId} class={classes}>
+    <dialog
+      id={id}
+      data-modal
+      data-dismissible={dismissible ? 'true' : 'false'}
+      open={open}
+      aria-labelledby={titleId}
+      tabindex={-1}
+      class={classes}
+    >
       <div class="flex flex-col gap-4 p-6">
         <div class="flex items-start gap-3">
           <h2 id={titleId} class="type-heading min-w-0 flex-1">
