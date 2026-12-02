@@ -1,4 +1,4 @@
-import { Banner } from '../../src'
+import { Banner, Code } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function BannerSection() {
@@ -10,10 +10,10 @@ export function BannerSection() {
         </Banner>
       </div>
       <p class="type-hint">
-        On a real page the banner sticks to the bottom of the screen, or the top with edge="top", until the visitor
-        presses the button. Their choice stays in their browser, so it does not come back. A banner at the bottom
-        covers the BottomNav until it is dismissed. The banner starts hidden and needs JavaScript to appear, so add
-        bannerScript to the page once, in a script tag.
+        On a real page the banner sticks to the bottom of the screen, or the top with <Code>edge="top"</Code>, until the
+        visitor presses the button. Their choice stays in their browser, so it does not come back. A banner at the
+        bottom covers the <Code>BottomNav</Code> until it is dismissed. The banner starts hidden and needs JavaScript to
+        appear, so add <Code>bannerScript</Code> to the page once, in a script tag.
       </p>
       <CodeBlock
         title="Basic use"

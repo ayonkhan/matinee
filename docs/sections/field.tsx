@@ -1,4 +1,4 @@
-import { Field, List } from '../../src'
+import { Code, Field, List } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function FieldSection() {
@@ -62,9 +62,9 @@ export function FieldSection() {
         </li>
       </List>
       <p class="type-hint">
-        With layout="row" the label and its hint sit on the left and the field on the right, from wider screens up. On
-        a phone it stacks as usual. An error shows under the field. A List with one li per row gives the lines between
-        them.
+        With <Code>layout="row"</Code> the label and its hint sit on the left and the field on the right, from wider
+        screens up. On a phone it stacks as usual. An error shows under the field. A <Code>List</Code> with one <Code>li</Code> per
+        row gives the lines between them.
       </p>
       <CodeBlock
         title="Basic use"
@@ -84,11 +84,11 @@ export function FieldSection() {
 />`}
       />
       <p class="type-hint">
-        By default the browser shows its own pop-up when a required field is empty or a pattern does not match. Mark
-        the form with data-inline-errors and add inlineErrorsScript to the page once, and the message shows under the
-        field instead, in your own words with invalidMessage. The first field with a problem gets the cursor, and
-        typing clears its message. Field, CodeInput and Checkbox all take invalidMessage. Without the script the
-        browser's pop-up still works, so nothing breaks.
+        By default the browser shows its own pop-up when a required field is empty or a pattern does not match. Mark the
+        form with <Code>data-inline-errors</Code> and add <Code>inlineErrorsScript</Code> to the page once, and the
+        message shows under the field instead, in your own words with <Code>invalidMessage</Code>. The first field with
+        a problem gets the cursor, and typing clears its message. <Code>Field</Code>, <Code>CodeInput</Code> and <Code>Checkbox</Code> all
+        take <Code>invalidMessage</Code>. Without the script the browser's pop-up still works, so nothing breaks.
       </p>
       <CodeBlock
         title="Messages under the field"

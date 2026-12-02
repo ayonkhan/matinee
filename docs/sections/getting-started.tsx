@@ -1,3 +1,4 @@
+import { Code } from '../../src'
 import type { PropsWithChildren } from 'hono/jsx'
 import { CodeBlock } from '../code-block'
 
@@ -80,7 +81,7 @@ export function GettingStartedSection() {
 
       <Step number={4} title="Choose a theme">
         <p class="type-body max-w-xl text-ink-soft">
-          Light is the default. For dark, set <code class="type-code">data-theme</code> on the html element. Matinee does
+          Light is the default. For dark, set <Code>data-theme</Code> on the <Code>html</Code> element. Matinee does
           not pick for you, so read the choice from a cookie or a setting on the server.
         </p>
         <CodeBlock language="html" code={`<html lang="en" data-theme="dark">`} />
@@ -88,7 +89,7 @@ export function GettingStartedSection() {
 
       <Step number={5} title="Build a page">
         <p class="type-body max-w-xl text-ink-soft">
-          Set your JSX to Hono in <code class="type-code">tsconfig.json</code>, then use the components in a route.
+          Set your JSX to Hono in <Code>tsconfig.json</Code>, then use the components in a route.
         </p>
         <CodeBlock
           language="json"

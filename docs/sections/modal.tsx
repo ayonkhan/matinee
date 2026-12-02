@@ -1,4 +1,4 @@
-import { Modal } from '../../src'
+import { Code, Modal } from '../../src'
 import { CodeBlock } from '../code-block'
 
 // The buttons that open and close the demos are plain buttons, because they carry data attributes.
@@ -34,10 +34,10 @@ export function ModalSection() {
       </Modal>
 
       <p class="type-hint">
-        A modal opens above the page, traps the keyboard inside the box and makes the page behind it inert, so a
-        visitor has to deal with it first. It uses the browser's own dialog, so it needs modalScript on the page, once.
-        Without the script, a modal that was left open stays on screen as a plain box, a closed one stays hidden, and
-        the close button stays out of sight so it is never a dead button.
+        A modal opens above the page, traps the keyboard inside the box and makes the page behind it inert, so a visitor
+        has to deal with it first. It uses the browser's own dialog, so it needs <Code>modalScript</Code> on the page,
+        once. Without the script, a modal that was left open stays on screen as a plain box, a closed one stays hidden,
+        and the close button stays out of sight so it is never a dead button.
       </p>
       <CodeBlock
         title="Basic use"
@@ -70,9 +70,9 @@ import { modalScript } from '@ayonkhan/matinee'
 </Modal>`}
       />
       <p class="type-hint">
-        With dismissible={'{false}'} there is no close button, and Escape and a click outside do nothing. If a browser
+        With <Code>{'dismissible={false}'}</Code> there is no close button, and Escape and a click outside do nothing. If a browser
         closes the box anyway, it opens again at once. The way out is something inside the box: a form that goes to
-        another page, or a button with data-modal-close. This is a convenience for the visitor. It does not keep anyone
+        another page, or a button with <Code>data-modal-close</Code>. This is a convenience for the visitor. It does not keep anyone
         out of a page, because a visitor can always remove a box from their own browser. A page that must be kept from
         someone has to be refused by the server.
       </p>

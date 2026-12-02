@@ -1,4 +1,4 @@
-import { List, RadioGroup } from '../../src'
+import { Code, List, RadioGroup } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function RadioGroupSection() {
@@ -47,8 +47,8 @@ export function RadioGroupSection() {
         </li>
       </List>
       <p class="type-hint">
-        With layout="row" the legend and its hint sit on the left and the options on the right, from wider screens up.
-        On a phone it stacks as usual.
+        With <Code>layout="row"</Code> the legend and its hint sit on the left and the options on the right, from wider
+        screens up. On a phone it stacks as usual.
       </p>
       <CodeBlock
         title="Basic use"

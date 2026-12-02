@@ -1,4 +1,4 @@
-import { Link } from '../../src'
+import { Code, Link } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function LinkSection() {
@@ -34,7 +34,7 @@ export function LinkSection() {
       />
       <p class="type-hint">
         Use the accent colour for the main link and the muted one for a quieter link beside it. A link goes to another
-        page. For something that does an action, such as sending a form, use a Button.
+        page. For something that does an action, such as sending a form, use a <Code>Button</Code>.
       </p>
     </>
   )

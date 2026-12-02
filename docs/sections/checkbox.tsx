@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup, List } from '../../src'
+import { Checkbox, CheckboxGroup, Code, List } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function CheckboxSection() {
@@ -58,8 +58,8 @@ export function CheckboxSection() {
         </li>
       </List>
       <p class="type-hint">
-        A group takes layout="row" too. The legend and its hint sit on the left and the options on the right, from
-        wider screens up.
+        A group takes <Code>layout="row"</Code> too. The legend and its hint sit on the left and the options on the
+        right, from wider screens up.
       </p>
       <CodeBlock
         title="A group"

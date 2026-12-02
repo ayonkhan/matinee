@@ -1,4 +1,4 @@
-import { Button } from '../../src'
+import { Button, Code } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function ButtonSection() {
@@ -22,8 +22,8 @@ export function ButtonSection() {
       </p>
       <CodeBlock title="Basic use" code={'<Button type="submit">Save</Button>'} />
       <p class="type-hint">
-        A button can submit a form somewhere else on the page with form, and pill gives it fully rounded ends for use
-        inside a rounded bar.
+        A button can submit a form somewhere else on the page with <Code>form</Code>, and <Code>pill</Code> gives it
+        fully rounded ends for use inside a rounded bar.
       </p>
       <CodeBlock
         title="Submit a form elsewhere, as a pill"
@@ -31,7 +31,7 @@ export function ButtonSection() {
       />
       <p class="type-hint">
         The link style is for a small action inside a form, such as sending a new code. It is still a button, so it can
-        submit a form. To go to another page, use a Link instead.
+        submit a form. To go to another page, use a <Code>Link</Code> instead.
       </p>
       <CodeBlock
         title="Link style"

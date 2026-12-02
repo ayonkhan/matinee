@@ -1,4 +1,4 @@
-import { Hero } from '../../src'
+import { Code, Hero } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function HeroSection() {
@@ -20,8 +20,8 @@ export function HeroSection() {
       <p class="type-hint">
         For the top of a landing page. The title is the heading of the page. The background fills the hero behind the
         text, and a soft fade keeps the text easy to read. To let it reach both edges of a page that sits in a narrower
-        column, pass a class such as "left-1/2 w-screen -translate-x-1/2". It has no space around it, so the
-        page decides, for example with class="mt-8".
+        column, pass a class such as <Code>left-1/2 w-screen -translate-x-1/2</Code>. It has no space around it, so the
+        page decides, for example with <Code>class="mt-8"</Code>.
       </p>
       <CodeBlock
         title="Basic use"

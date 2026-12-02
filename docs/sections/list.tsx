@@ -1,4 +1,4 @@
-import { Avatar, Badge, Button, List, ListItem } from '../../src'
+import { Avatar, Badge, Button, Code, List, ListItem } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function ListSection() {
@@ -42,7 +42,7 @@ export function ListSection() {
       </div>
       <p class="type-hint">
         A row with an address is one big link and shows an arrow. A link cannot hold a button, so a row with an action
-        uses trailing and has no address.
+        uses <Code>trailing</Code> and has no address.
       </p>
       <CodeBlock
         title="Rows that open something"

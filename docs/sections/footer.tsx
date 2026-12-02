@@ -1,4 +1,4 @@
-import { Footer } from '../../src'
+import { Code, Footer } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function FooterSection() {
@@ -16,7 +16,7 @@ export function FooterSection() {
         </Footer>
       </div>
       <p class="type-hint">
-        On a phone the note sits above the links. From wider screens up they share a row. On a page with a BottomNav,
+        On a phone the note sits above the links. From wider screens up they share a row. On a page with a <Code>BottomNav</Code>,
         leave room under the footer so the floating bar does not cover the links.
       </p>
       <CodeBlock

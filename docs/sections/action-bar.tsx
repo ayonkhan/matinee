@@ -1,4 +1,4 @@
-import { ActionBar, Field } from '../../src'
+import { ActionBar, Code, Field } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function ActionBarSection() {
@@ -8,8 +8,8 @@ export function ActionBarSection() {
         <ActionBar placement="inline" cancelHref="#" />
       </div>
       <p class="type-hint">
-        It takes the place of the bottom navigation on pages with a form. Save is a Button and Cancel is the link style
-        of a Button, so they follow the same sizes as the rest of the kit.
+        It takes the place of the bottom navigation on pages with a form. Save is a <Code>Button</Code> and Cancel is
+        the link style of a <Code>Button</Code>, so they follow the same sizes as the rest of the kit.
       </p>
       <CodeBlock
         title="Basic use"
@@ -32,9 +32,10 @@ export function ActionBarSection() {
         />
       </div>
       <p class="type-hint">
-        With a message and revealOnChange, the bar stays out of sight until something in the form differs from how it started, and goes away again if the change is undone. Add
-        actionBarScript to the page once. Without JavaScript the bar just stays visible, so the form can still be
-        saved. A bar that floats is shown on phones only, unless you add desktop.
+        With a <Code>message</Code> and <Code>revealOnChange</Code>, the bar stays out of sight until something in the
+        form differs from how it started, and goes away again if the change is undone. Add <Code>actionBarScript</Code> to
+        the page once. Without JavaScript the bar just stays visible, so the form can still be saved. A bar that floats
+        is shown on phones only, unless you add <Code>desktop</Code>.
       </p>
       <CodeBlock
         title="A save bar that appears when something changes"

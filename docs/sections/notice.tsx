@@ -1,4 +1,4 @@
-import { Notice } from '../../src'
+import { Code, Notice } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function NoticeSection() {
@@ -28,11 +28,11 @@ export function NoticeSection() {
         </Notice>
       </div>
       <p class="type-hint">
-        Add dismissible for a close button, and autoClose for a number of seconds after which the notice closes by
-        itself. Both need noticeScript on the page, once. The button stays out of sight until the script runs, so
-        without JavaScript the notice simply stays. The timer waits while the pointer is over the notice or something
-        inside it has focus, and a danger notice never closes by itself. The notice fades out, or disappears at once
-        for a visitor whose device asks for less motion.
+        Add <Code>dismissible</Code> for a close button, and <Code>autoClose</Code> for a number of seconds after which
+        the notice closes by itself. Both need <Code>noticeScript</Code> on the page, once. The button stays out of
+        sight until the script runs, so without JavaScript the notice simply stays. The timer waits while the pointer is
+        over the notice or something inside it has focus, and a danger notice never closes by itself. The notice fades
+        out, or disappears at once for a visitor whose device asks for less motion.
       </p>
       <CodeBlock
         title="A close button"

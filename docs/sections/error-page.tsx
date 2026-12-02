@@ -1,4 +1,4 @@
-import { ErrorPage } from '../../src'
+import { Code, ErrorPage } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function ErrorPageSection() {
@@ -12,7 +12,7 @@ export function ErrorPageSection() {
       <p class="type-hint">
         For a whole page that says something went wrong or is missing, such as a page not found, a server error or no
         access. The title is the heading of the page. It has no space above or below, so the page decides, for example
-        with class="py-16".
+        with <Code>class="py-16"</Code>.
       </p>
       <CodeBlock
         title="A page not found"

@@ -1,4 +1,4 @@
-import { CopyBlock } from '../../src'
+import { Code, CopyBlock } from '../../src'
 import { CodeBlock } from '../code-block'
 
 const invite = `Hello,
@@ -22,9 +22,10 @@ export function CopyBlockSection() {
         <CopyBlock title="Code, coloured" language="tsx" highlight code={'<Button href="/next">Continue</Button>'} />
       </div>
       <p class="type-hint">
-        The text stays plain unless you add highlight, which turns component tags gold and attribute names grey. That
-        suits Matinee code. The Copy button only appears when JavaScript is on, because copying needs it. Without
-        JavaScript the text is still there to select. Add copyScript to the page once, in a script tag.
+        The text stays plain unless you add <Code>highlight</Code>, which turns component tags gold and attribute names
+        grey. That suits Matinee code. The Copy button only appears when JavaScript is on, because copying needs it.
+        Without JavaScript the text is still there to select. Add <Code>copyScript</Code> to the page once, in a script
+        tag.
       </p>
       <CodeBlock
         title="Basic use"

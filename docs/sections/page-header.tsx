@@ -1,4 +1,4 @@
-import { PageHeader } from '../../src'
+import { Code, PageHeader } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function PageHeaderSection() {
@@ -13,8 +13,8 @@ export function PageHeaderSection() {
         <PageHeader title="Settings" />
       </div>
       <p class="type-hint">
-        The action sits beside the title and drops under it on a narrow screen. Each page should have one header, so
-        it holds the one h1.
+        The action sits beside the title and drops under it on a narrow screen. Each page should have one header, so it
+        holds the one <Code>h1</Code>.
       </p>
       <CodeBlock
         title="Basic use"

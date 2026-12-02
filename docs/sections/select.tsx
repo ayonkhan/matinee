@@ -1,4 +1,4 @@
-import { List, Select } from '../../src'
+import { Code, List, Select } from '../../src'
 import { CodeBlock } from '../code-block'
 
 export function SelectSection() {
@@ -67,8 +67,8 @@ export function SelectSection() {
         </li>
       </List>
       <p class="type-hint">
-        With layout="row" the label and its hint sit on the left and the select on the right, from wider screens up.
-        On a phone it stacks as usual.
+        With <Code>layout="row"</Code> the label and its hint sit on the left and the select on the right, from wider
+        screens up. On a phone it stacks as usual.
       </p>
       <CodeBlock
         title="Basic use"

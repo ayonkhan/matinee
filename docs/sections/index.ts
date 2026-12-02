@@ -7,6 +7,7 @@ import { BottomNavSection } from './bottom-nav'
 import { ButtonSection } from './button'
 import { CardSection } from './card'
 import { CheckboxSection } from './checkbox'
+import { CodeSection } from './code'
 import { CodeInputSection } from './code-input'
 import { ColoursSection } from './colours'
 import { CopyBlockSection } from './copy-block'
@@ -77,6 +78,7 @@ export const groups: SectionGroup[] = [
       { id: 'badge', title: 'Badge', Component: BadgeSection, category: 'Display' },
       { id: 'banner', title: 'Banner', Component: BannerSection, category: 'Display' },
       { id: 'card', title: 'Card', Component: CardSection, category: 'Display' },
+      { id: 'code', title: 'Code', Component: CodeSection, category: 'Display' },
       { id: 'copy-block', title: 'CopyBlock', Component: CopyBlockSection, category: 'Display' },
       { id: 'cover', title: 'Cover', Component: CoverSection, category: 'Display' },
       { id: 'disclosure', title: 'Disclosure', Component: DisclosureSection, category: 'Display' },
