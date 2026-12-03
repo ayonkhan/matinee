@@ -109,3 +109,104 @@ describe('RatingInput', () => {
     expect(render(<RatingInput id="r" legend="R" name="rating" class="mt-4" />)).toContain('mt-4')
   })
 })
+
+describe('RatingInput in half steps', () => {
+  const half = (extra = {}) => render(<RatingInput id="r" legend="R" name="rating" step={0.5} {...extra} />)
+
+  it('has two radio buttons for every star', () => {
+    expect(count(half(), /type="radio"/g)).toBe(10)
+    expect(count(half({ max: 10 }), /type="radio"/g)).toBe(20)
+  })
+
+  it('keeps whole steps as they were when step is not given', () => {
+    const html = render(<RatingInput id="r" legend="R" name="rating" />)
+
+    expect(count(html, /type="radio"/g)).toBe(5)
+    expect(html).not.toContain('value="4.5"')
+  })
+
+  it('sends the whole number for the right half and the number minus a half for the left half', () => {
+    const html = half()
+
+    for (const value of ['0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5']) {
+      expect(html).toContain(`value="${value}"`)
+    }
+    expect(count(html, /name="rating"/g)).toBe(10)
+  })
+
+  it('gives each half its own id and a label that points at it', () => {
+    const html = half()
+
+    expect(html).toContain('id="r-4"')
+    expect(html).toContain('id="r-3.5"')
+    expect(html).toContain('for="r-4"')
+    expect(html).toContain('for="r-3.5"')
+    expect(html).toContain('id="r-0.5"')
+  })
+
+  it('lists the highest star first, and the right half before the left half of each star', () => {
+    const html = half()
+    const at = (text: string) => html.indexOf(text)
+
+    expect(at('id="r-5"')).toBeLessThan(at('for="r-5"'))
+    expect(at('for="r-5"')).toBeLessThan(at('id="r-4.5"'))
+    expect(at('id="r-4.5"')).toBeLessThan(at('for="r-4.5"'))
+    expect(at('for="r-4.5"')).toBeLessThan(at('id="r-4"'))
+    expect(at('id="r-1"')).toBeLessThan(at('id="r-0.5"'))
+  })
+
+  it('ticks only the chosen half', () => {
+    const html = half({ value: 3.5 })
+
+    expect(count(html, /\schecked(=""|\s|>)/g)).toBe(1)
+    expect(html.indexOf('checked')).toBeGreaterThan(html.indexOf('id="r-3.5"'))
+    expect(html.indexOf('checked')).toBeLessThan(html.indexOf('for="r-3.5"'))
+  })
+
+  it('ticks a whole star too', () => {
+    const html = half({ value: 4 })
+
+    expect(count(html, /\schecked(=""|\s|>)/g)).toBe(1)
+    expect(html.indexOf('checked')).toBeGreaterThan(html.indexOf('id="r-4"'))
+    expect(html.indexOf('checked')).toBeLessThan(html.indexOf('for="r-4"'))
+  })
+
+  it('ticks nothing for a value that is not a whole or a half', () => {
+    expect(count(half({ value: 3.7 }), /\schecked/g)).toBe(0)
+    expect(count(half(), /\schecked/g)).toBe(0)
+  })
+
+  it('names each half for screen readers', () => {
+    const html = half()
+
+    expect(html).toContain('0.5 stars')
+    expect(html).toContain('1 star<')
+    expect(html).toContain('3.5 stars')
+    expect(html).toContain('4 stars')
+  })
+
+  it('draws each half as one half of the star, from the same theme class', () => {
+    const html = half()
+
+    expect(count(html, /rating-star/g)).toBe(10)
+    expect(count(html, /justify-end/g)).toBe(5)
+    expect(count(html, /justify-start/g)).toBe(5)
+    expect(count(html, /w-\[200%\]/g)).toBe(10)
+    expect(count(html, /overflow-hidden/g)).toBe(10)
+  })
+
+  it('makes every half half as wide as a whole star, and still lets it shrink', () => {
+    const html = half({ max: 10 })
+
+    expect(html).toContain('max-w-[1.375rem]')
+    expect(html).toContain('min-w-0')
+    expect(html).toContain('flex-1')
+    expect(html).toContain('h-11')
+    expect(html).toContain('max-width: 27.5rem')
+  })
+
+  it('can be required and disabled', () => {
+    expect(count(half({ required: true }), /required/g)).toBe(10)
+    expect(count(half({ disabled: true }), /disabled/g)).toBeGreaterThan(9)
+  })
+})
