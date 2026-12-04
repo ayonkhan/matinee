@@ -36,6 +36,7 @@ import { SelectSection } from './select'
 import { SliderSection } from './slider'
 import { StarsSection } from './stars'
 import { StatSection } from './stat'
+import { StepsSection } from './steps'
 import { ToggleSection } from './toggle'
 import { TopBarSection } from './top-bar'
 import { TypographySection } from './typography'
@@ -108,6 +109,7 @@ export const groups: SectionGroup[] = [
       { id: 'pagination', title: 'Pagination', Component: PaginationSection, category: 'Navigation' },
       { id: 'section-nav', title: 'SectionNav', Component: SectionNavSection, category: 'Navigation' },
       { id: 'segmented-control', title: 'SegmentedControl', Component: SegmentedControlSection, category: 'Navigation' },
+      { id: 'steps', title: 'Steps', Component: StepsSection, category: 'Navigation' },
       { id: 'top-bar', title: 'TopBar', Component: TopBarSection, category: 'Navigation' },
     ],
   },

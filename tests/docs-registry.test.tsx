@@ -11,6 +11,19 @@ describe('the docs registry', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
+  it('keeps the ids inside the examples apart from the ids of the sections, so a link to a section lands on it', () => {
+    const sectionIds = new Set(sections.map((section) => section.id))
+
+    for (const section of sections) {
+      const html = String(<section.Component />)
+      const inside = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1] ?? '')
+
+      for (const id of inside) {
+        expect(sectionIds.has(id), `${section.title} has an example with the id "${id}", which is also a section`).toBe(false)
+      }
+    }
+  })
+
   it('puts every component in a category', () => {
     for (const section of components) {
       expect(section.category, section.title).toBeDefined()
