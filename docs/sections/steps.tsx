@@ -14,7 +14,7 @@ export function StepsSection() {
           The steps before the current one show a tick. Pass the current step as a number, counting from 1.
         </p>
       </div>
-      <p class="type-body">
+      <p class="type-hint">
         Steps only shows the place in a flow. It does not move anyone, because each step is usually its own page. A
         screen reader hears the list with its <Code>label</Code>, the name of every step, and which one is current.
       </p>
