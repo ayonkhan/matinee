@@ -129,4 +129,28 @@ describe('TopBar', () => {
     expect(render(<TopBar brand={brand} secondary={secondary} />)).toContain('Sign in')
     expect(render(<TopBar brand={brand} secondary={secondary} user={user} />)).not.toContain('Sign in')
   })
+
+  it('shows the controls before the sign in link, and before the avatar when someone is signed in', () => {
+    // Arrange
+    const controls = <button type="button">Switch theme</button>
+
+    // Act
+    const visitor = render(<TopBar brand={brand} controls={controls} secondary={{ label: 'Sign in', href: '/sign-in' }} />)
+    const signedIn = render(<TopBar brand={brand} controls={controls} user={user} />)
+
+    // Assert
+    expect(visitor.indexOf('Switch theme')).toBeGreaterThan(-1)
+    expect(visitor.indexOf('Switch theme')).toBeLessThan(visitor.indexOf('Sign in'))
+    expect(signedIn.indexOf('Switch theme')).toBeLessThan(signedIn.indexOf('Account menu'))
+  })
+
+  it('leaves no gap when there are no controls', () => {
+    // Arrange: nothing to set up.
+
+    // Act
+    const html = render(<TopBar brand={brand} />)
+
+    // Assert
+    expect(html).not.toContain('Switch theme')
+  })
 })

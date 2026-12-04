@@ -48,6 +48,54 @@ export function TopBarSection() {
           action={{ label: 'Sign up', href: '#' }}
         />
       </div>
+      <p class="type-hint">
+        Small controls such as a theme button go in controls. They sit before the other items on the right, signed in or
+        not. The button below switches this page's theme, like the Theme switch in the sidebar. It shows a sun on a dark page and a moon on a light one.
+      </p>
+      <div class="overflow-hidden rounded-card border border-line">
+        <TopBar
+          brand={{ name: 'Matinee', href: '#' }}
+          controls={
+            <button
+              type="button"
+              aria-label="Switch theme"
+              onclick="document.querySelector('nav[aria-label=Theme] a:not([aria-current])').click()"
+              class="inline-flex size-9 cursor-pointer items-center justify-center rounded-control border border-line bg-card text-ink hover:bg-raised"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+                class="hidden [[data-theme=dark]_&]:block"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="block [[data-theme=dark]_&]:hidden"
+              >
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              </svg>
+            </button>
+          }
+          secondary={{ label: 'Sign in', href: '#' }}
+          action={{ label: 'Sign up', href: '#' }}
+        />
+      </div>
       <CodeBlock
         title="Basic use"
         code={`<TopBar
@@ -63,6 +111,14 @@ export function TopBarSection() {
   brand={{ name: <>mfdb<span class="text-accent">.</span></>, href: '/' }}
   secondary={{ label: 'Sign in', href: '/sign-in' }}
   action={{ label: 'Sign up', href: '/sign-up' }}
+/>`}
+      />
+      <CodeBlock
+        title="With a control"
+        code={`<TopBar
+  brand={{ name: 'Matinee', href: '/' }}
+  controls={<button type="button" aria-label="Switch theme">◐</button>}
+  secondary={{ label: 'Sign in', href: '/sign-in' }}
 />`}
       />
       <CodeBlock

@@ -30,6 +30,9 @@ export type TopBarProps = {
     menu: TopBarMenuItem[]
     open?: boolean
   }
+  // Small controls that sit before the other items on the right, such as a button that switches the theme. They show
+  // whether or not someone is signed in.
+  controls?: Child
   // narrow is the default. Use wide when the page itself is wider.
   width?: ContentWidth
   class?: string
@@ -40,7 +43,7 @@ const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const menuItem = `block w-full cursor-pointer rounded-control px-3 py-2 text-left font-sans text-sm text-ink no-underline hover:bg-raised ${focus}`
 
 export function TopBar(props: TopBarProps) {
-  const { brand, links = [], action, secondary, user, width = 'narrow' } = props
+  const { brand, links = [], action, secondary, user, controls, width = 'narrow' } = props
 
   return (
     <header class={['border-b border-line bg-card', props.class ?? ''].filter(Boolean).join(' ')}>
@@ -66,6 +69,8 @@ export function TopBar(props: TopBarProps) {
         ) : null}
 
         <div class="ml-auto flex items-center gap-3">
+          {controls}
+
           {secondary && !user ? (
             <a
               href={secondary.href}
