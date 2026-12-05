@@ -35,6 +35,22 @@ export function SectionNavSection() {
   ]}
 />`}
       />
+      <p class="type-hint">
+        On a long page the list should stay in view while the text scrolls, so a reader can jump from one part to the
+        next without going back to the top. Put it beside the text and make it sticky, using the{' '}
+        <Code>class</Code> the page already passes. Add <Code>items-start</Code> to the row that holds both, or the list
+        stretches to the height of the text and cannot stick.
+      </p>
+      <CodeBlock
+        title="Beside the text, staying in view"
+        code={`<div class="flex flex-wrap items-start gap-x-12 gap-y-8">
+  <SectionNav
+    links={[{ label: 'Cookies', href: '#cookies' }]}
+    class="w-full lg:sticky lg:top-6 lg:w-52 lg:shrink-0"
+  />
+  <article class="min-w-0 max-w-3xl flex-1">...</article>
+</div>`}
+      />
       <CodeBlock
         title="With a link to another page"
         code={`<SectionNav
