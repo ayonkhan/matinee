@@ -26,6 +26,18 @@ describe('Button', () => {
     expect(render(<Button variant="secondary">Cancel</Button>)).toContain('border-line')
   })
 
+  it('sends its name and value, so a form can tell two submit buttons apart', () => {
+    const html = render(
+      <Button type="submit" name="step" value="test">
+        Test
+      </Button>,
+    )
+
+    expect(html).toContain('name="step"')
+    expect(html).toContain('value="test"')
+    expect(render(<Button>Save</Button>)).not.toContain('name=')
+  })
+
   it('can submit a form', () => {
     expect(render(<Button type="submit">Save</Button>)).toContain('type="submit"')
   })

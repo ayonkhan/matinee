@@ -28,6 +28,8 @@ export type FieldProps = {
   pattern?: string
   // What the browser may fill in, such as "email", "username" or "one-time-code".
   autocomplete?: string
+  // The id of a <datalist> whose options the browser offers while typing. Text-like fields only.
+  list?: string
   // Puts the cursor in the field when the page loads. Use it on one field per page.
   autofocus?: boolean
   // Which keyboard a phone shows, such as "numeric".
@@ -101,6 +103,7 @@ export function Field(props: FieldProps) {
           minlength={props.minlength}
           maxlength={props.maxlength}
           pattern={props.pattern}
+          list={props.list}
           autocomplete={props.autocomplete}
           autofocus={props.autofocus}
           inputmode={props.inputmode}

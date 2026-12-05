@@ -12,6 +12,9 @@ export type ButtonProps = PropsWithChildren<{
   pill?: boolean
   // The id of a form elsewhere on the page that this button submits.
   form?: string
+  // Sent with the form when this button is the one pressed. Use them to tell two submit buttons apart.
+  name?: string
+  value?: string
   class?: string
 }>
 
@@ -65,7 +68,7 @@ export function Button(props: ButtonProps) {
   }
 
   return (
-    <button type={type} form={form} disabled={disabled} class={classes}>
+    <button type={type} name={props.name} value={props.value} form={form} disabled={disabled} class={classes}>
       {children}
     </button>
   )

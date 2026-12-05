@@ -4,6 +4,13 @@ import { Field } from '../src/components/field'
 const render = (node: unknown) => String(node)
 
 describe('Field', () => {
+  it('points at a datalist for suggestions', () => {
+    const html = render(<Field id="to" label="To" list="people" />)
+
+    expect(html).toContain('list="people"')
+    expect(render(<Field id="to" label="To" />)).not.toContain('list=')
+  })
+
   it('connects the label to the input', () => {
     const html = render(<Field id="email" label="Email address" />)
 

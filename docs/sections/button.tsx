@@ -25,6 +25,14 @@ export function ButtonSection() {
         A button can submit a form somewhere else on the page with <Code>form</Code>, and <Code>pill</Code> gives it
         fully rounded ends for use inside a rounded bar.
       </p>
+      <p class="type-hint">
+        With two submit buttons in one form, give each a <Code>name</Code> and a <Code>value</Code>. The form sends the
+        pair of the button that was pressed.
+      </p>
+      <CodeBlock
+        title="Tell two buttons apart"
+        code={'<Button type="submit" name="step" value="review">Review</Button>\n<Button type="submit" name="step" value="test" variant="secondary">\n  Send a test\n</Button>'}
+      />
       <CodeBlock
         title="Submit a form elsewhere, as a pill"
         code={'<Button type="submit" form="settings" pill>\n  Save\n</Button>'}
