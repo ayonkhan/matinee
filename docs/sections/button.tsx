@@ -27,7 +27,7 @@ export function ButtonSection() {
       </p>
       <p class="type-hint">
         With two submit buttons in one form, give each a <Code>name</Code> and a <Code>value</Code>. The form sends the
-        pair of the button that was pressed.
+        pair of the button that was pressed. Give a button an <Code>id</Code> when a script or a label needs to find it.
       </p>
       <CodeBlock
         title="Tell two buttons apart"

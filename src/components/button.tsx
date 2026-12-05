@@ -15,6 +15,8 @@ export type ButtonProps = PropsWithChildren<{
   // Sent with the form when this button is the one pressed. Use them to tell two submit buttons apart.
   name?: string
   value?: string
+  // For a script that looks the button up, or a label that points at it.
+  id?: string
   class?: string
 }>
 
@@ -61,14 +63,14 @@ export function Button(props: ButtonProps) {
   // A link looks like a button, so something that goes to another page stays a real link.
   if (href && !disabled) {
     return (
-      <a href={href} class={classes}>
+      <a id={props.id} href={href} class={classes}>
         {children}
       </a>
     )
   }
 
   return (
-    <button type={type} name={props.name} value={props.value} form={form} disabled={disabled} class={classes}>
+    <button id={props.id} type={type} name={props.name} value={props.value} form={form} disabled={disabled} class={classes}>
       {children}
     </button>
   )

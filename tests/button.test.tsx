@@ -38,6 +38,12 @@ describe('Button', () => {
     expect(render(<Button>Save</Button>)).not.toContain('name=')
   })
 
+  it('can have an id', () => {
+    expect(render(<Button id="go">Go</Button>)).toContain('id="go"')
+    expect(render(<Button id="go" href="/x">Go</Button>)).toContain('id="go"')
+    expect(render(<Button>Go</Button>)).not.toContain('id=')
+  })
+
   it('can submit a form', () => {
     expect(render(<Button type="submit">Save</Button>)).toContain('type="submit"')
   })
