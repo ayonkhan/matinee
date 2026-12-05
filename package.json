@@ -1,6 +1,6 @@
 {
   "name": "@ayonkhan/matinee",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A mobile-first design system with Tailwind v4 tokens and JSX components. Built with Hono.",
   "keywords": [
     "design-system",
